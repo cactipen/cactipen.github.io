@@ -1,2 +1,165 @@
-<h1>cactipen</h1>
-<p>Artist portfolio coming soon.</p>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The art portfolio of cactipen — illustration, experiments and visual curiosities.">
+  <meta name="theme-color" content="#f6eddb">
+  <title>cactipen — art & illustration</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+    :root {
+      --paper:#f6eddb; --ink:#24221f; --red:#ef5b43; --blue:#4267d5;
+      --yellow:#f4c94f; --green:#77a982; --pink:#eaa0ad; --purple:#9b83bd;
+      --line:rgba(36,34,31,.22); --serif:Georgia,serif;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"DM Sans",Arial,sans-serif; }
+    a { color:inherit; }
+    .wrap { width:min(1160px, calc(100% - 44px)); margin:auto; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:24px 0; border-bottom:1px solid var(--line); }
+    .logo { font:700 27px "Space Grotesk",sans-serif; letter-spacing:-1.8px; text-decoration:none; }
+    .logo span { color:var(--red); }
+    nav { display:flex; gap:26px; font:11px "DM Mono",monospace; text-transform:uppercase; letter-spacing:.08em; }
+    nav a { text-decoration:none; }
+    nav a:hover { color:var(--red); }
+    .hero { min-height:510px; display:grid; grid-template-columns:1.04fr .96fr; align-items:center; gap:36px; padding:65px 0 70px; }
+    .eyebrow { font:11px "DM Mono",monospace; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { font:700 clamp(58px,8.5vw,112px)/.91 "Space Grotesk",sans-serif; letter-spacing:-.085em; margin:24px 0; max-width:650px; }
+    h1 em { color:var(--red); font-family:var(--serif); font-weight:400; letter-spacing:-.09em; }
+    .intro { max-width:430px; font-size:17px; line-height:1.65; }
+    .hero-note { display:inline-block; margin-top:23px; padding:12px 17px; background:var(--yellow); border:1px solid var(--ink); border-radius:50px; font:11px "DM Mono",monospace; transform:rotate(-3deg); }
+    .hero-art { position:relative; min-height:390px; display:grid; place-items:center; }
+    .hero-art .blob { width:min(390px,85%); aspect-ratio:1; border-radius:48% 52% 43% 57% / 57% 43% 57% 43%; background:var(--blue); transform:rotate(-8deg); position:relative; }
+    .sun { position:absolute; width:112px; height:112px; border-radius:50%; background:var(--yellow); top:6%; right:5%; border:1px solid var(--ink); }
+    .flower { position:absolute; width:190px; height:190px; left:1%; bottom:0; transform:rotate(12deg); }
+    .flower i { position:absolute; width:75px; height:105px; left:58px; top:4px; background:var(--pink); border:1px solid var(--ink); border-radius:50%; transform-origin:50% 91%; }
+    .flower i:nth-child(2){transform:rotate(60deg)} .flower i:nth-child(3){transform:rotate(120deg)}
+    .flower i:nth-child(4){transform:rotate(180deg)} .flower i:nth-child(5){transform:rotate(240deg)} .flower i:nth-child(6){transform:rotate(300deg)}
+    .flower b { position:absolute; width:55px; height:55px; left:68px; top:68px; background:var(--yellow); border:1px solid var(--ink); border-radius:50%; z-index:2; }
+    .hero-art .face { position:absolute; width:155px; height:190px; left:50%; top:50%; transform:translate(-50%,-44%) rotate(5deg); background:var(--green); border:1.5px solid var(--ink); border-radius:48% 48% 43% 43%; }
+    .face:before,.face:after { content:""; position:absolute; top:70px; width:10px; height:16px; background:var(--ink); border-radius:50%; }
+    .face:before {left:42px}.face:after{right:42px}
+    .smile { position:absolute; left:62px; top:105px; width:32px; height:17px; border-bottom:2px solid var(--ink); border-radius:50%; }
+    .spark { position:absolute; font-size:45px; color:var(--red); font-family:var(--serif); }
+    .spark.one { top:15%; left:6%; }.spark.two { bottom:13%; right:4%; color:var(--ink); }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; border-top:1px solid var(--line); padding:25px 0 20px; }
+    h2 { font:700 clamp(35px,5vw,55px)/1 "Space Grotesk",sans-serif; letter-spacing:-.07em; margin:0; }
+    .section-head p { font:10px "DM Mono",monospace; text-transform:uppercase; letter-spacing:.1em; margin:0 0 5px; }
+    .gallery { display:grid; grid-template-columns:repeat(12,1fr); gap:18px; padding-bottom:95px; }
+    .work { grid-column:span 4; min-width:0; }
+    .work:nth-child(2),.work:nth-child(5){ grid-column:span 5; }
+    .work:nth-child(3),.work:nth-child(4),.work:nth-child(6){ grid-column:span 3; }
+    .artbox { aspect-ratio: .92; overflow:hidden; border:1px solid var(--ink); position:relative; display:grid; place-items:center; }
+    .work:nth-child(2) .artbox { aspect-ratio:1.25; }
+    .work:nth-child(4) .artbox { aspect-ratio:1.15; }
+    .artbox svg { width:100%; height:100%; display:block; transition:transform .5s cubic-bezier(.2,.8,.2,1); }
+    .work:hover .artbox svg { transform:scale(1.045) rotate(-1deg); }
+    .work-info { display:flex; justify-content:space-between; gap:10px; padding-top:10px; }
+    .work-info strong { font-size:14px; }
+    .work-info span { font:10px "DM Mono",monospace; text-transform:uppercase; color:#686158; }
+    .about { background:var(--blue); color:#fff9ed; padding:70px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+    .about-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:70px; align-items:start; }
+    .about h2 { font-size:clamp(42px,6vw,72px); }
+    .about-copy { font-size:19px; line-height:1.65; max-width:610px; }
+    .about-copy p { margin:0 0 18px; }
+    .about-tag { display:inline-block; margin-top:12px; padding:9px 13px; border:1px solid #fff9ed; border-radius:50px; font:10px "DM Mono",monospace; text-transform:uppercase; }
+    .contact { padding:75px 0 60px; display:flex; align-items:end; justify-content:space-between; gap:30px; }
+    .contact h2 { max-width:650px; font-size:clamp(48px,8vw,95px); }
+    .contact h2 em { color:var(--red); font-family:var(--serif); font-weight:400; }
+    .contact-link { display:inline-block; background:var(--yellow); border:1px solid var(--ink); padding:15px 20px; border-radius:50px; font:11px "DM Mono",monospace; text-decoration:none; white-space:nowrap; }
+    footer { border-top:1px solid var(--line); padding:19px 0 26px; display:flex; justify-content:space-between; gap:20px; font:10px "DM Mono",monospace; text-transform:uppercase; letter-spacing:.06em; }
+    footer a { text-decoration:none; margin-left:14px; }
+    @media(max-width:760px) {
+      .wrap{width:min(100% - 30px,560px)} header{align-items:flex-start;gap:15px} nav{gap:12px;flex-wrap:wrap;justify-content:flex-end;font-size:9px}
+      .hero{grid-template-columns:1fr;padding:54px 0 45px;gap:8px}.hero-art{min-height:320px}.hero-art .blob{width:290px}
+      .gallery{grid-template-columns:repeat(2,1fr);gap:22px 13px}.work,.work:nth-child(n){grid-column:span 1}.work:nth-child(2) .artbox{aspect-ratio:.92}
+      .about-grid{grid-template-columns:1fr;gap:25px}.about{padding:50px 0}.about-copy{font-size:17px}
+      .contact{align-items:flex-start;flex-direction:column;padding:55px 0 45px}footer{font-size:9px;flex-wrap:wrap}
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="logo" href="#">cacti<span>pen</span>.</a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <div class="eyebrow">Independent artist / Visual playground</div>
+        <h1>Ideas with<br>a little <em>colour.</em></h1>
+        <p class="intro">Hello, I'm cactipen. This is a home for drawings, illustrations, experiments and other visual curiosities.</p>
+        <span class="hero-note">A portfolio in progress ✳</span>
+      </div>
+      <div class="hero-art" aria-label="Decorative illustrated face and flower">
+        <div class="blob"></div><div class="sun"></div>
+        <div class="face"><div class="smile"></div></div>
+        <div class="flower"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+        <div class="spark one">✳</div><div class="spark two">✴</div>
+      </div>
+    </section>
+
+    <section id="work" class="wrap">
+      <div class="section-head"><h2>Selected work</h2><p>01 — 06 / Placeholder gallery</p></div>
+      <div class="gallery">
+        <article class="work">
+          <div class="artbox" style="background:#e8a0ad">
+            <svg viewBox="0 0 400 440" role="img" aria-label="Abstract flower illustration"><rect width="400" height="440" fill="#e8a0ad"/><circle cx="205" cy="210" r="115" fill="#f4c94f"/><g fill="#4267d5" stroke="#24221f" stroke-width="4"><ellipse cx="205" cy="105" rx="43" ry="92"/><ellipse cx="205" cy="315" rx="43" ry="92"/><ellipse cx="100" cy="210" rx="92" ry="43"/><ellipse cx="310" cy="210" rx="92" ry="43"/><ellipse cx="130" cy="135" rx="42" ry="85" transform="rotate(-45 130 135)"/><ellipse cx="280" cy="285" rx="42" ry="85" transform="rotate(-45 280 285)"/></g><circle cx="205" cy="210" r="48" fill="#f4c94f" stroke="#24221f" stroke-width="4"/><path d="M75 385 Q180 330 320 390" fill="none" stroke="#24221f" stroke-width="5"/></svg>
+          </div><div class="work-info"><strong>Garden daydream</strong><span>Illustration</span></div>
+        </article>
+        <article class="work">
+          <div class="artbox" style="background:#f4c94f">
+            <svg viewBox="0 0 520 420" role="img" aria-label="Playful abstract landscape"><rect width="520" height="420" fill="#f4c94f"/><circle cx="390" cy="100" r="57" fill="#ef5b43" stroke="#24221f" stroke-width="4"/><path d="M0 290 Q100 160 220 270 T520 230 V420 H0Z" fill="#77a982" stroke="#24221f" stroke-width="4"/><path d="M0 340 Q140 250 270 340 T520 300 V420 H0Z" fill="#4267d5" stroke="#24221f" stroke-width="4"/><path d="M110 300 Q160 205 210 300 M150 300 Q200 185 250 300" fill="none" stroke="#24221f" stroke-width="7" stroke-linecap="round"/><g fill="#f6eddb" stroke="#24221f" stroke-width="3"><circle cx="85" cy="95" r="13"/><circle cx="145" cy="65" r="8"/><circle cx="210" cy="110" r="11"/></g></svg>
+          </div><div class="work-info"><strong>Somewhere sunny</strong><span>Colour study</span></div>
+        </article>
+        <article class="work">
+          <div class="artbox" style="background:#77a982">
+            <svg viewBox="0 0 400 440" role="img" aria-label="Stylized character illustration"><rect width="400" height="440" fill="#77a982"/><path d="M90 440 Q90 265 200 245 Q310 265 310 440" fill="#ef5b43" stroke="#24221f" stroke-width="4"/><ellipse cx="200" cy="185" rx="105" ry="130" fill="#f4c94f" stroke="#24221f" stroke-width="4"/><path d="M100 135 Q90 20 175 80 Q220 5 290 100" fill="#4267d5" stroke="#24221f" stroke-width="5"/><ellipse cx="165" cy="185" rx="9" ry="15" fill="#24221f"/><ellipse cx="235" cy="185" rx="9" ry="15" fill="#24221f"/><path d="M170 230 Q200 260 230 230" fill="none" stroke="#24221f" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="250" r="22" fill="#e8a0ad"/></svg>
+          </div><div class="work-info"><strong>Little character</strong><span>Character</span></div>
+        </article>
+        <article class="work">
+          <div class="artbox" style="background:#4267d5">
+            <svg viewBox="0 0 400 440" role="img" aria-label="Abstract geometric composition"><rect width="400" height="440" fill="#4267d5"/><path d="M0 0 L400 440 M400 0 L0 440" stroke="#f6eddb" stroke-width="3" opacity=".7"/><circle cx="200" cy="220" r="135" fill="#ef5b43" stroke="#24221f" stroke-width="4"/><rect x="115" y="135" width="170" height="170" rx="12" transform="rotate(18 200 220)" fill="#f4c94f" stroke="#24221f" stroke-width="4"/><circle cx="200" cy="220" r="43" fill="#77a982" stroke="#24221f" stroke-width="4"/></svg>
+          </div><div class="work-info"><strong>Shape language</strong><span>Experiment</span></div>
+        </article>
+        <article class="work">
+          <div class="artbox" style="background:#9b83bd">
+            <svg viewBox="0 0 520 420" role="img" aria-label="Surreal floating fruit illustration"><rect width="520" height="420" fill="#9b83bd"/><path d="M0 320 Q130 280 260 320 T520 310 V420 H0Z" fill="#e8a0ad"/><path d="M175 230 C100 150 170 80 255 125 C340 70 405 170 315 245 Q245 315 175 230Z" fill="#ef5b43" stroke="#24221f" stroke-width="5"/><path d="M250 120 Q245 50 300 35" fill="none" stroke="#24221f" stroke-width="7"/><ellipse cx="325" cy="65" rx="45" ry="20" transform="rotate(-28 325 65)" fill="#77a982" stroke="#24221f" stroke-width="4"/><path d="M75 110 l20 -35 20 35 35 20 -35 20 -20 35 -20 -35 -35 -20Z" fill="#f4c94f" stroke="#24221f" stroke-width="3"/></svg>
+          </div><div class="work-info"><strong>Fruit of the day</strong><span>Playful study</span></div>
+        </article>
+        <article class="work">
+          <div class="artbox" style="background:#ef5b43">
+            <svg viewBox="0 0 400 440" role="img" aria-label="Sun and moon poster illustration"><rect width="400" height="440" fill="#ef5b43"/><circle cx="200" cy="210" r="120" fill="#f4c94f" stroke="#24221f" stroke-width="4"/><path d="M235 95 A115 115 0 1 0 300 280 A95 95 0 1 1 235 95Z" fill="#4267d5" stroke="#24221f" stroke-width="4"/><g fill="#f6eddb"><circle cx="90" cy="85" r="7"/><circle cx="320" cy="100" r="9"/><circle cx="85" cy="320" r="6"/><circle cx="330" cy="350" r="8"/></g><path d="M100 385 Q200 350 300 385" fill="none" stroke="#24221f" stroke-width="4"/></svg>
+          </div><div class="work-info"><strong>After the sun</strong><span>Poster</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="wrap about-grid">
+        <div><div class="eyebrow">A little introduction</div><h2>Who is<br>cactipen?</h2><span class="about-tag">Artist • Maker • Daydreamer</span></div>
+        <div class="about-copy">
+          <p>This space is a growing collection of visual work, ideas and experiments. I like images that have character, colour and a little bit of oddness.</p>
+          <p>This is placeholder text for now — replace it with a short introduction about yourself, your process and the things you enjoy making.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap contact">
+      <div><div class="eyebrow">Have a project in mind?</div><h2>Let's make<br>something <em>good.</em></h2></div>
+      <!-- Replace the email address below with your own. -->
+      <a class="contact-link" href="mailto:hello@example.com">SAY HELLO ↗</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 cactipen — made with curiosity</span>
+    <span><a href="#work">WORK</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></span>
+  </footer>
+</body>
+</html>
